@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Hierarki Capaian Pembelajaran - SMA NEGERI 2 BITUNG</title>
+    <style>
+        :root {
+            --primary-color: #1e40af;
+            --secondary-color: #0284c7;
+            --accent-color: #0f766e;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+            --table-header-bg: #e2e8f0;
+            --elemen-bg: #dbeafe;
+            --subelemen-bg: #f1f5f9;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            margin: 0;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-title {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 24px;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 16px;
+        }
+
+        .header-title h1 {
+            margin: 0 0 8px 0;
+            font-size: 26px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .header-title h2 {
+            margin: 0;
+            font-size: 18px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            background-color: #f1f5f9;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+            font-size: 13px;
+            border: 1px solid var(--border-color);
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meta-item span.label {
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 11px;
+        }
+
+        .meta-item span.value {
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .subject-section {
+            margin-bottom: 48px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .subject-header {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .subject-header h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .subject-header .download-info {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .data-table th, .data-table td {
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .data-table th {
+            background-color: var(--table-header-bg);
+            color: var(--text-main);
+            font-weight: 700;
+            text-align: center;
+            position: sticky;
+            top: 0;
+        }
+
+        .row-elemen {
+            background-color: var(--elemen-bg);
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+
+        .row-subelemen {
+            background-color: var(--subelemen-bg);
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .row-kompetensi {
+            background-color: #faf5ff;
+            font-weight: 600;
+            color: #581c87;
+        }
+
+        .row-indikator {
+            background-color: #ffffff;
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .badge-elemen { background-color: #bfdbfe; color: #1e40af; }
+        .badge-subelemen { background-color: #e2e8f0; color: #334155; }
+        .badge-kompetensi { background-color: #f3e8ff; color: #6b21a8; }
+        .badge-indikator { background-color: #f1f5f9; color: #475569; }
+
+        .num-col {
+            text-align: right !important;
+            font-family: 'Consolas', 'Courier New', monospace;
+        }
+
+        .center-col {
+            text-align: center !important;
+        }
+
+        footer {
+            margin-top: 32px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            padding-top: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-title">
+        <h1>Laporan Hierarki Capaian Pembelajaran</h1>
+        <h2>SMA NEGERI 2 BITUNG &bull; KOTA BITUNG &bull; SULAWESI UTARA</h2>
+    </div>
+
+    <div class="meta-grid">
+        <div class="meta-item"><span class="label">Wilayah</span><span class="value">Sekolah</span></div>
+        <div class="meta-item"><span class="label">Provinsi</span><span class="value">SULAWESI UTARA</span></div>
+        <div class="meta-item"><span class="label">Kabupaten / Kota</span><span class="value">KOTA BITUNG</span></div>
+        <div class="meta-item"><span class="label">Sekolah</span><span class="value">SMA NEGERI 2 BITUNG</span></div>
+        <div class="meta-item"><span class="label">Jenjang / Jenis</span><span class="value">SMA / SMA</span></div>
+        <div class="meta-item"><span class="label">Status Sekolah</span><span class="value">Semua Status</span></div>
+        <div class="meta-item"><span class="label">Total Sekolah</span><span class="value">1</span></div>
+        <div class="meta-item"><span class="label">Total Peserta</span><span class="value">540 Peserta</span></div>
+    </div>
+
+    <div class="subject-section">
+        <div class="subject-header">
+            <h2>Mata Pelajaran: Bahasa Indonesia</h2>
+            <div class="download-info">Tanggal Download: 4/8/2026, 22.18.07</div>
+        </div>
+        <div style="overflow-x: auto;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="width: 40px;">No</th>
+                        <th style="width: 100px;">Level</th>
+                        <th>Deskripsi Element / Subelement / Kompetensi / Indikator</th>
+                        <th style="width: 100px;">Rata-rata (%)</th>
+                        <th style="width: 100px;">Kabupaten (%)</th>
+                        <th style="width: 100px;">Provinsi (%)</th>
+                        <th style="width: 100px;">Nasional (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+    
+                    <tr class="row-elemen">
+                        <td class="center-col">1</td>
+                        <td class="center-col"><span class="level-badge badge-elemen">Elemen</span></td>
+                        <td>Pemahaman Tekstual</td>
+                        <td class="num-col"><strong>42.88</strong></td>
+                        <td class="num-col">43.12</td>
+                        <td class="num-col">43.54</td>
+                        <td class="num-col">51.99</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">2</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Mengidentifikasi penggunaan kata serapan dari bahasa daerah/asing dalam berbagai bidang.</td>
+                        <td class="num-col"><strong>41.36</strong></td>
+                        <td class="num-col">44.44</td>
+                        <td class="num-col">43.97</td>
+                        <td class="num-col">56.01</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">3</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menentukan makna kosakata serapan bahasa asing atau bahasa daerah pada teks. (1)</td>
+                        <td class="num-col"><strong>44.00</strong></td>
+                        <td class="num-col">45.19</td>
+                        <td class="num-col">45.54</td>
+                        <td class="num-col">55.29</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">4</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menentukan makna kosakata serapan bahasa asing atau bahasa daerah pada teks (22)</td>
+                        <td class="num-col"><strong>38.73</strong></td>
+                        <td class="num-col">43.68</td>
+                        <td class="num-col">42.39</td>
+                        <td class="num-col">56.72</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">5</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Mengidentifikasi latar, karakter, dan/atau fenomena berdasarkan kosakata yang digunakan dalam teks fiksi atau nonfiksi.</td>
+                        <td class="num-col"><strong>40.54</strong></td>
+                        <td class="num-col">38.31</td>
+                        <td class="num-col">39.97</td>
+                        <td class="num-col">46.41</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">6</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Mengidentifikasi unsur intrinsik, misalnya: latar, konflik, karakter, dan sebagainya berdasarkan kosakata pada teks (5)</td>
+                        <td class="num-col"><strong>44.41</strong></td>
+                        <td class="num-col">38.47</td>
+                        <td class="num-col">40.98</td>
+                        <td class="num-col">44.32</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">7</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menentukan fenomena atau peristiwa utama berdasarkan kosakata pada teks (15)</td>
+                        <td class="num-col"><strong>39.33</strong></td>
+                        <td class="num-col">39.32</td>
+                        <td class="num-col">41.68</td>
+                        <td class="num-col">48.81</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">8</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Mengidentifikasi unsur intrinsik, misalnya latar, karakter, dan sebagainya secara eksplisit pada teks (18)</td>
+                        <td class="num-col"><strong>37.88</strong></td>
+                        <td class="num-col">37.14</td>
+                        <td class="num-col">37.25</td>
+                        <td class="num-col">46.10</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">9</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Menyusun kerangka atau bagan berdasarkan bagian-bagian penting dalam teks.</td>
+                        <td class="num-col"><strong>52.92</strong></td>
+                        <td class="num-col">54.89</td>
+                        <td class="num-col">53.37</td>
+                        <td class="num-col">60.67</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">10</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menentukan urutan kerangka informasi atau kronologi peristiwa/konflik pada teks (9)</td>
+                        <td class="num-col"><strong>52.92</strong></td>
+                        <td class="num-col">54.89</td>
+                        <td class="num-col">53.37</td>
+                        <td class="num-col">60.67</td>
+                    </tr>
+        
+                    <tr class="row-elemen">
+                        <td class="center-col">11</td>
+                        <td class="center-col"><span class="level-badge badge-elemen">Elemen</span></td>
+                        <td>Pemahaman Inferensial</td>
+                        <td class="num-col"><strong>41.46</strong></td>
+                        <td class="num-col">38.11</td>
+                        <td class="num-col">39.76</td>
+                        <td class="num-col">45.41</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">12</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Menyimpulkan ide pokok, gagasan pendukung, tokoh, peristiwa, latar, konflik, atau nilai-nilai dalam teks.</td>
+                        <td class="num-col"><strong>39.89</strong></td>
+                        <td class="num-col">34.83</td>
+                        <td class="num-col">36.70</td>
+                        <td class="num-col">44.48</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">13</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menyimpulkan gagasan utama atau gagasan pendukung, misalnya: rincian, contoh-contoh, dan sebagainya pada teks. (2)</td>
+                        <td class="num-col"><strong>35.92</strong></td>
+                        <td class="num-col">32.10</td>
+                        <td class="num-col">32.74</td>
+                        <td class="num-col">40.81</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">14</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menyimpulkan informasi, misalnya: peristiwa penting, konflik antartokoh, dan sebagainya pada teks (6)</td>
+                        <td class="num-col"><strong>39.02</strong></td>
+                        <td class="num-col">33.12</td>
+                        <td class="num-col">35.07</td>
+                        <td class="num-col">38.73</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">15</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menyimpulkan nilai-nilai, misalnya moral, sosial, budaya, dan lain-lain yang terdapat pada teks (10)</td>
+                        <td class="num-col"><strong>39.66</strong></td>
+                        <td class="num-col">34.42</td>
+                        <td class="num-col">34.44</td>
+                        <td class="num-col">37.57</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">16</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menyimpulkan konflik utama, baik konflik individu tokoh maupun konflik antartokoh pada teks (16)</td>
+                        <td class="num-col"><strong>57.29</strong></td>
+                        <td class="num-col">53.32</td>
+                        <td class="num-col">54.67</td>
+                        <td class="num-col">55.05</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">17</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menyimpulkan peristiwa yang menjadi penyebab atau akibat konflik pada teks (19)</td>
+                        <td class="num-col"><strong>27.04</strong></td>
+                        <td class="num-col">20.00</td>
+                        <td class="num-col">26.98</td>
+                        <td class="num-col">49.75</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">18</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menyimpulkan gagasan utama atau gagasan pendukung, misalnya: rincian, contoh-contoh, dan sebagainya pada teks (23)</td>
+                        <td class="num-col"><strong>40.43</strong></td>
+                        <td class="num-col">36.01</td>
+                        <td class="num-col">36.27</td>
+                        <td class="num-col">44.94</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">19</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Menjelaskan hubungan makna antarkalimat dan/atau antarparagraf dalam teks.</td>
+                        <td class="num-col"><strong>43.19</strong></td>
+                        <td class="num-col">41.58</td>
+                        <td class="num-col">41.70</td>
+                        <td class="num-col">49.21</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">20</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menganalisis hubungan antarkalimat/antarparagraf, misalnya: sebab-akibat, penegasan, dan sebagainya pada teks. (3)</td>
+                        <td class="num-col"><strong>43.21</strong></td>
+                        <td class="num-col">43.14</td>
+                        <td class="num-col">42.21</td>
+                        <td class="num-col">47.97</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">21</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menganalisis hubungan antarkalimat/antarparagraf, misalnya: sebab-akibat, analogi, generalisasi pada teks (12)</td>
+                        <td class="num-col"><strong>43.43</strong></td>
+                        <td class="num-col">40.35</td>
+                        <td class="num-col">42.26</td>
+                        <td class="num-col">53.07</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">22</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menganalisis hubungan antarkalimat/antarparagraf, misalnya: sebab-akibat, penegasan, dan sebagainya pada teks (24)</td>
+                        <td class="num-col"><strong>42.92</strong></td>
+                        <td class="num-col">41.24</td>
+                        <td class="num-col">40.64</td>
+                        <td class="num-col">46.58</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">23</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Memprediksi lanjutan atau akhir uraian/cerita berdasarkan bagian tertentu dalam teks.</td>
+                        <td class="num-col"><strong>42.85</strong></td>
+                        <td class="num-col">41.21</td>
+                        <td class="num-col">43.93</td>
+                        <td class="num-col">43.49</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">24</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menganalisis kelanjutan peristiwa atau akhir cerita yang relevan dengan isi pada teks (7)</td>
+                        <td class="num-col"><strong>47.95</strong></td>
+                        <td class="num-col">42.31</td>
+                        <td class="num-col">41.96</td>
+                        <td class="num-col">43.07</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">25</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menyusun kalimat yang tepat menjadi penutup atau ekor berita dalam teks (17)</td>
+                        <td class="num-col"><strong>35.67</strong></td>
+                        <td class="num-col">35.49</td>
+                        <td class="num-col">44.55</td>
+                        <td class="num-col">39.90</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">26</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Memprediksi kelanjutan peristiwa/fenomena atau akhir cerita yang relevan pada teks (20)</td>
+                        <td class="num-col"><strong>44.93</strong></td>
+                        <td class="num-col">45.82</td>
+                        <td class="num-col">45.29</td>
+                        <td class="num-col">47.51</td>
+                    </tr>
+        
+                    <tr class="row-elemen">
+                        <td class="center-col">27</td>
+                        <td class="center-col"><span class="level-badge badge-elemen">Elemen</span></td>
+                        <td>Evaluasi dan Apresiasi</td>
+                        <td class="num-col"><strong>44.56</strong></td>
+                        <td class="num-col">43.15</td>
+                        <td class="num-col">42.80</td>
+                        <td class="num-col">46.94</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">28</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Menilai ketepatan dan kesesuaian penggunaan bahasa dalam teks.</td>
+                        <td class="num-col"><strong>33.99</strong></td>
+                        <td class="num-col">34.39</td>
+                        <td class="num-col">33.75</td>
+                        <td class="num-col">37.32</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">29</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menilai kesesuaian penggunaan bahasa, misalnya: kata, frasa, kalimat pada teks. (4)</td>
+                        <td class="num-col"><strong>39.21</strong></td>
+                        <td class="num-col">37.13</td>
+                        <td class="num-col">39.17</td>
+                        <td class="num-col">42.27</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">30</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menilai kesesuaian penggunaan bahasa, misalnya: kata konotatif, idiom, istilah pada teks (14)</td>
+                        <td class="num-col"><strong>23.60</strong></td>
+                        <td class="num-col">28.53</td>
+                        <td class="num-col">23.96</td>
+                        <td class="num-col">27.51</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">31</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menilai kesesuaian penggunaan bahasa, misalnya: kata, frasa, kalimat pada teks (25)</td>
+                        <td class="num-col"><strong>39.15</strong></td>
+                        <td class="num-col">37.51</td>
+                        <td class="num-col">38.11</td>
+                        <td class="num-col">42.17</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">32</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Menyimpulkan respons emosional terhadap unsur puisi, prosa, dan drama.</td>
+                        <td class="num-col"><strong>55.23</strong></td>
+                        <td class="num-col">52.56</td>
+                        <td class="num-col">53.31</td>
+                        <td class="num-col">54.38</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">33</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menilai tanggapan emosional pembaca terhadap penggambaran latar suasana pada teks (8)</td>
+                        <td class="num-col"><strong>55.23</strong></td>
+                        <td class="num-col">52.56</td>
+                        <td class="num-col">53.31</td>
+                        <td class="num-col">54.38</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">34</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Menilai relevansi peristiwa dalam teks dengan kehidupan sehari-hari.</td>
+                        <td class="num-col"><strong>62.62</strong></td>
+                        <td class="num-col">61.32</td>
+                        <td class="num-col">58.75</td>
+                        <td class="num-col">66.39</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">35</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menilai keterkaitan pikiran, sikap, atau tindakan tokoh pada teks dengan kehidupan sehari-hari (11)</td>
+                        <td class="num-col"><strong>62.62</strong></td>
+                        <td class="num-col">61.32</td>
+                        <td class="num-col">58.75</td>
+                        <td class="num-col">66.39</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">36</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Menilai keakuratan, kesesuaian, kecukupan, atau ketepatan informasi dalam teks.</td>
+                        <td class="num-col"><strong>44.01</strong></td>
+                        <td class="num-col">43.02</td>
+                        <td class="num-col">41.94</td>
+                        <td class="num-col">49.21</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">37</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menilai kesesuaian data visual, misalnya tabel, diagram, dan sebagainya dengan opini pada teks (13)</td>
+                        <td class="num-col"><strong>44.01</strong></td>
+                        <td class="num-col">43.02</td>
+                        <td class="num-col">41.94</td>
+                        <td class="num-col">49.21</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">38</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Menilai ketepatan bagian teks untuk menggambarkan karakter, peristiwa, atau latar dalam teks fiksi.</td>
+                        <td class="num-col"><strong>48.13</strong></td>
+                        <td class="num-col">42.01</td>
+                        <td class="num-col">44.38</td>
+                        <td class="num-col">46.66</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">39</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menilai kesesuaian antara karakter tokoh dengan konflik/peristiwa utama pada teks (21)</td>
+                        <td class="num-col"><strong>48.13</strong></td>
+                        <td class="num-col">42.01</td>
+                        <td class="num-col">44.38</td>
+                        <td class="num-col">46.66</td>
+                    </tr>
+        
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="subject-section">
+        <div class="subject-header">
+            <h2>Mata Pelajaran: Matematika</h2>
+            <div class="download-info">Tanggal Download: 4/8/2026, 22.18.40</div>
+        </div>
+        <div style="overflow-x: auto;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="width: 40px;">No</th>
+                        <th style="width: 100px;">Level</th>
+                        <th>Deskripsi Element / Subelement / Kompetensi / Indikator</th>
+                        <th style="width: 100px;">Rata-rata (%)</th>
+                        <th style="width: 100px;">Kabupaten (%)</th>
+                        <th style="width: 100px;">Provinsi (%)</th>
+                        <th style="width: 100px;">Nasional (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+    
+                    <tr class="row-elemen">
+                        <td class="center-col">1</td>
+                        <td class="center-col"><span class="level-badge badge-elemen">Elemen</span></td>
+                        <td>Bilangan</td>
+                        <td class="num-col"><strong>26.46</strong></td>
+                        <td class="num-col">27.35</td>
+                        <td class="num-col">28.72</td>
+                        <td class="num-col">31.64</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">2</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Bilangan Real</td>
+                        <td class="num-col"><strong>26.46</strong></td>
+                        <td class="num-col">27.35</td>
+                        <td class="num-col">28.72</td>
+                        <td class="num-col">31.64</td>
+                    </tr>
+        
+                    <tr class="row-kompetensi">
+                        <td class="center-col">3</td>
+                        <td class="center-col"><span class="level-badge badge-kompetensi">    Kompetensi</span></td>
+                        <td>Kemampuan memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait jenis dan sifat bilangan</td>
+                        <td class="num-col"><strong>26.46</strong></td>
+                        <td class="num-col">27.35</td>
+                        <td class="num-col">28.72</td>
+                        <td class="num-col">31.64</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">4</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Menentukan gabungan atau irisan dari beberapa himpunan bilangan. (1)</td>
+                        <td class="num-col"><strong>20.08</strong></td>
+                        <td class="num-col">27.35</td>
+                        <td class="num-col">28.72</td>
+                        <td class="num-col">31.64</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">5</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Menyederhanakan bentuk bilangan berpangkat bulat atau pecahan dengan menggunakan sifat-sifat operasi bilangan berpangkat. (2)</td>
+                        <td class="num-col"><strong>18.73</strong></td>
+                        <td class="num-col">27.35</td>
+                        <td class="num-col">28.72</td>
+                        <td class="num-col">31.64</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">6</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Menerapkan sifat operasi hitung bilangan asli (penjumlahan, pengurangan, perkalian, dan pembagian) pada konteks permasalahan matematika yang kompleks. (3)</td>
+                        <td class="num-col"><strong>40.57</strong></td>
+                        <td class="num-col">27.35</td>
+                        <td class="num-col">28.72</td>
+                        <td class="num-col">31.64</td>
+                    </tr>
+        
+                    <tr class="row-elemen">
+                        <td class="center-col">7</td>
+                        <td class="center-col"><span class="level-badge badge-elemen">Elemen</span></td>
+                        <td>Aljabar</td>
+                        <td class="num-col"><strong>27.08</strong></td>
+                        <td class="num-col">27.20</td>
+                        <td class="num-col">25.56</td>
+                        <td class="num-col">29.34</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">8</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Fungsi</td>
+                        <td class="num-col"><strong>32.32</strong></td>
+                        <td class="num-col">29.81</td>
+                        <td class="num-col">31.75</td>
+                        <td class="num-col">34.70</td>
+                    </tr>
+        
+                    <tr class="row-kompetensi">
+                        <td class="center-col">9</td>
+                        <td class="center-col"><span class="level-badge badge-kompetensi">    Kompetensi</span></td>
+                        <td>Kemampuan memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait invers fungsi dan representasinya</td>
+                        <td class="num-col"><strong>22.28</strong></td>
+                        <td class="num-col">20.59</td>
+                        <td class="num-col">19.70</td>
+                        <td class="num-col">25.28</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">10</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Menentukan nilai invers suatu fungsi dan penerapannya dalam permasalahan kontekstual sehari-hari. (4)</td>
+                        <td class="num-col"><strong>22.28</strong></td>
+                        <td class="num-col">20.59</td>
+                        <td class="num-col">19.70</td>
+                        <td class="num-col">25.28</td>
+                    </tr>
+        
+                    <tr class="row-kompetensi">
+                        <td class="center-col">11</td>
+                        <td class="center-col"><span class="level-badge badge-kompetensi">    Kompetensi</span></td>
+                        <td>Kemampuan memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait fungsi komposisi dan representasinya</td>
+                        <td class="num-col"><strong>42.36</strong></td>
+                        <td class="num-col">39.03</td>
+                        <td class="num-col">43.81</td>
+                        <td class="num-col">44.13</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">12</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Megidentifikasi syarat komposisi dua fungsi serta penerapannya dalam permasalahan kontekstual sehari-hari. (5)</td>
+                        <td class="num-col"><strong>42.36</strong></td>
+                        <td class="num-col">39.03</td>
+                        <td class="num-col">43.81</td>
+                        <td class="num-col">44.13</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">13</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Barisan dan Deret</td>
+                        <td class="num-col"><strong>26.46</strong></td>
+                        <td class="num-col">29.05</td>
+                        <td class="num-col">23.53</td>
+                        <td class="num-col">28.06</td>
+                    </tr>
+        
+                    <tr class="row-kompetensi">
+                        <td class="center-col">14</td>
+                        <td class="center-col"><span class="level-badge badge-kompetensi">    Kompetensi</span></td>
+                        <td>Kemampuan memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait barisan dan deret aritmetika</td>
+                        <td class="num-col"><strong>37.92</strong></td>
+                        <td class="num-col">43.71</td>
+                        <td class="num-col">31.72</td>
+                        <td class="num-col">39.98</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">15</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Menyelesaikan permasalahan kontekstual sehari-hari yang berkaitan dengan barisan dan deret bilangan aritmatika. (6)</td>
+                        <td class="num-col"><strong>37.92</strong></td>
+                        <td class="num-col">43.71</td>
+                        <td class="num-col">31.72</td>
+                        <td class="num-col">39.98</td>
+                    </tr>
+        
+                    <tr class="row-kompetensi">
+                        <td class="center-col">16</td>
+                        <td class="center-col"><span class="level-badge badge-kompetensi">    Kompetensi</span></td>
+                        <td>Kemampuan memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait barisan dan deret geometri</td>
+                        <td class="num-col"><strong>15.01</strong></td>
+                        <td class="num-col">14.40</td>
+                        <td class="num-col">15.34</td>
+                        <td class="num-col">16.14</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">17</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Menyelesaikan permasalahan kontekstual sehari-hari yang berkaitan dengan konsep barisan dan deret bilangan geometri (7)</td>
+                        <td class="num-col"><strong>15.01</strong></td>
+                        <td class="num-col">14.40</td>
+                        <td class="num-col">15.34</td>
+                        <td class="num-col">16.14</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">18</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Persamaan dan Pertidaksamaan Linear</td>
+                        <td class="num-col"><strong>22.44</strong></td>
+                        <td class="num-col">22.75</td>
+                        <td class="num-col">21.39</td>
+                        <td class="num-col">25.26</td>
+                    </tr>
+        
+                    <tr class="row-kompetensi">
+                        <td class="center-col">19</td>
+                        <td class="center-col"><span class="level-badge badge-kompetensi">    Kompetensi</span></td>
+                        <td>Kemampuan memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait sistem pertidaksamaan linear multivariabel</td>
+                        <td class="num-col"><strong>22.51</strong></td>
+                        <td class="num-col">21.60</td>
+                        <td class="num-col">21.06</td>
+                        <td class="num-col">26.16</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">20</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Memodelkan permasalahan kontekstual sehari-hari atau grafik suatu daerah penyelesaian ke dalam bentuk sistem pertidaksamaan linear dua variabel (8)</td>
+                        <td class="num-col"><strong>22.51</strong></td>
+                        <td class="num-col">21.60</td>
+                        <td class="num-col">21.06</td>
+                        <td class="num-col">26.16</td>
+                    </tr>
+        
+                    <tr class="row-kompetensi">
+                        <td class="center-col">21</td>
+                        <td class="center-col"><span class="level-badge badge-kompetensi">    Kompetensi</span></td>
+                        <td>Kemampuan memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait program linear</td>
+                        <td class="num-col"><strong>22.37</strong></td>
+                        <td class="num-col">23.90</td>
+                        <td class="num-col">21.73</td>
+                        <td class="num-col">24.37</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">22</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Menyelesaikan permasalahan kontekstual sehari-hari yang dapat dimodelkan ke dalam bentuk sistem persamaan atau sistem pertidaksamaan linear multivariabel (maksimal 3 variabel). (9)</td>
+                        <td class="num-col"><strong>22.37</strong></td>
+                        <td class="num-col">23.90</td>
+                        <td class="num-col">21.73</td>
+                        <td class="num-col">24.37</td>
+                    </tr>
+        
+                    <tr class="row-elemen">
+                        <td class="center-col">23</td>
+                        <td class="center-col"><span class="level-badge badge-elemen">Elemen</span></td>
+                        <td>Geometri dan Pengukuran</td>
+                        <td class="num-col"><strong>28.80</strong></td>
+                        <td class="num-col">27.98</td>
+                        <td class="num-col">29.98</td>
+                        <td class="num-col">30.69</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">24</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Objek Geometri</td>
+                        <td class="num-col"><strong>37.23</strong></td>
+                        <td class="num-col">35.39</td>
+                        <td class="num-col">37.70</td>
+                        <td class="num-col">39.76</td>
+                    </tr>
+        
+                    <tr class="row-kompetensi">
+                        <td class="center-col">25</td>
+                        <td class="center-col"><span class="level-badge badge-kompetensi">    Kompetensi</span></td>
+                        <td>Kemampuan memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait hubungan dua sudut, dua garis, dan dua bidang</td>
+                        <td class="num-col"><strong>33.50</strong></td>
+                        <td class="num-col">28.50</td>
+                        <td class="num-col">32.60</td>
+                        <td class="num-col">35.38</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">26</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Mengidentifikasi hubungan antar dua garis atau antar dua sudut. (10)</td>
+                        <td class="num-col"><strong>33.50</strong></td>
+                        <td class="num-col">28.50</td>
+                        <td class="num-col">32.60</td>
+                        <td class="num-col">35.38</td>
+                    </tr>
+        
+                    <tr class="row-kompetensi">
+                        <td class="center-col">27</td>
+                        <td class="center-col"><span class="level-badge badge-kompetensi">    Kompetensi</span></td>
+                        <td>Kemampuan memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait hubungan objek geometri pada bangun datar dan bangun ruang</td>
+                        <td class="num-col"><strong>33.77</strong></td>
+                        <td class="num-col">33.12</td>
+                        <td class="num-col">36.54</td>
+                        <td class="num-col">40.86</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">28</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Menentukan hubungan antar bidang atau antar garis pada suatu bangun ruang. (11)</td>
+                        <td class="num-col"><strong>33.77</strong></td>
+                        <td class="num-col">33.12</td>
+                        <td class="num-col">36.54</td>
+                        <td class="num-col">40.86</td>
+                    </tr>
+        
+                    <tr class="row-kompetensi">
+                        <td class="center-col">29</td>
+                        <td class="center-col"><span class="level-badge badge-kompetensi">    Kompetensi</span></td>
+                        <td>Kemampuan memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait kesebangunan atau kekongruenan bangun datar</td>
+                        <td class="num-col"><strong>37.24</strong></td>
+                        <td class="num-col">34.70</td>
+                        <td class="num-col">38.79</td>
+                        <td class="num-col">38.71</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">30</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Menentukan panjang sisi yang tidak diketahui pada suatu bangun datar dengan menerapkan konsep kesebangunan. (12)</td>
+                        <td class="num-col"><strong>37.24</strong></td>
+                        <td class="num-col">34.70</td>
+                        <td class="num-col">38.79</td>
+                        <td class="num-col">38.71</td>
+                    </tr>
+        
+                    <tr class="row-kompetensi">
+                        <td class="center-col">31</td>
+                        <td class="center-col"><span class="level-badge badge-kompetensi">    Kompetensi</span></td>
+                        <td>Kemampuan memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait Teorema Pythagoras</td>
+                        <td class="num-col"><strong>44.42</strong></td>
+                        <td class="num-col">45.23</td>
+                        <td class="num-col">42.88</td>
+                        <td class="num-col">44.09</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">32</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Menerapkan teorema Pythagoras dalam menyelesaikan permasalahan kontekstual sehari-hari. (13)</td>
+                        <td class="num-col"><strong>44.42</strong></td>
+                        <td class="num-col">45.23</td>
+                        <td class="num-col">42.88</td>
+                        <td class="num-col">44.09</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">33</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Transformasi Geometri</td>
+                        <td class="num-col"><strong>13.35</strong></td>
+                        <td class="num-col">17.41</td>
+                        <td class="num-col">18.16</td>
+                        <td class="num-col">18.83</td>
+                    </tr>
+        
+                    <tr class="row-kompetensi">
+                        <td class="center-col">34</td>
+                        <td class="center-col"><span class="level-badge badge-kompetensi">    Kompetensi</span></td>
+                        <td>Kemampuan memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait transformasi geometri (translasi, refleksi, rotasi, dan dilatasi, serta komposisinya) dari titik</td>
+                        <td class="num-col"><strong>13.35</strong></td>
+                        <td class="num-col">17.41</td>
+                        <td class="num-col">18.16</td>
+                        <td class="num-col">18.83</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">35</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Menentukan bayangan atau titik asal dari suatu koordinat titik ketika diterapkan komposisi dua jenis transformasi geometri. (14)</td>
+                        <td class="num-col"><strong>13.35</strong></td>
+                        <td class="num-col">17.41</td>
+                        <td class="num-col">18.16</td>
+                        <td class="num-col">18.83</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">36</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Pengukuran</td>
+                        <td class="num-col"><strong>21.78</strong></td>
+                        <td class="num-col">20.55</td>
+                        <td class="num-col">23.10</td>
+                        <td class="num-col">22.64</td>
+                    </tr>
+        
+                    <tr class="row-kompetensi">
+                        <td class="center-col">37</td>
+                        <td class="center-col"><span class="level-badge badge-kompetensi">    Kompetensi</span></td>
+                        <td>Kemampuan memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait jarak dua objek geometri</td>
+                        <td class="num-col"><strong>17.73</strong></td>
+                        <td class="num-col">19.30</td>
+                        <td class="num-col">17.25</td>
+                        <td class="num-col">19.62</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">38</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Menyelesaikan permasalahan kontekstual sehari-hari yang melibatkan jarak dua titik dalam suatu bangun ruang. (15)</td>
+                        <td class="num-col"><strong>17.73</strong></td>
+                        <td class="num-col">19.30</td>
+                        <td class="num-col">17.25</td>
+                        <td class="num-col">19.62</td>
+                    </tr>
+        
+                    <tr class="row-kompetensi">
+                        <td class="center-col">39</td>
+                        <td class="center-col"><span class="level-badge badge-kompetensi">    Kompetensi</span></td>
+                        <td>Kemampuan memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait keliling dan luas bangun datar</td>
+                        <td class="num-col"><strong>24.92</strong></td>
+                        <td class="num-col">21.41</td>
+                        <td class="num-col">24.35</td>
+                        <td class="num-col">24.52</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">40</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Menyelesaikan permasalahan kontekstual sehari-hari yang melibatkan perhitungan keliling gabungan bangun datar. (16)</td>
+                        <td class="num-col"><strong>26.29</strong></td>
+                        <td class="num-col">21.41</td>
+                        <td class="num-col">24.35</td>
+                        <td class="num-col">24.52</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">41</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Menggunakan keterkaitan antara konsep keliling dan luas dari suatu bangun datar dalam menyelesaikan suatu permasalahan matematika atau permasalahan kontekstual sehari-hari. (17)</td>
+                        <td class="num-col"><strong>23.55</strong></td>
+                        <td class="num-col">21.41</td>
+                        <td class="num-col">24.35</td>
+                        <td class="num-col">24.52</td>
+                    </tr>
+        
+                    <tr class="row-kompetensi">
+                        <td class="center-col">42</td>
+                        <td class="center-col"><span class="level-badge badge-kompetensi">    Kompetensi</span></td>
+                        <td>Kemampuan memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait volume dan luas permukaan bangun ruang</td>
+                        <td class="num-col"><strong>20.67</strong></td>
+                        <td class="num-col">20.33</td>
+                        <td class="num-col">24.78</td>
+                        <td class="num-col">22.26</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">43</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Menyelesaikan permasalahan kontekstual sehari-hari dengan menerapkan konsep volume bangun ruang dan gabungannya. (18)</td>
+                        <td class="num-col"><strong>19.33</strong></td>
+                        <td class="num-col">20.33</td>
+                        <td class="num-col">24.78</td>
+                        <td class="num-col">22.26</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">44</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Menyelesaikan permasalahan kontekstual sehari-hari yang melibatkan perhitungan luas permukaan bangun ruang sisi lengkung. (19)</td>
+                        <td class="num-col"><strong>22.01</strong></td>
+                        <td class="num-col">20.33</td>
+                        <td class="num-col">24.78</td>
+                        <td class="num-col">22.26</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">45</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Perbandingan Trigonometri</td>
+                        <td class="num-col"><strong>45.62</strong></td>
+                        <td class="num-col">46.03</td>
+                        <td class="num-col">45.26</td>
+                        <td class="num-col">46.47</td>
+                    </tr>
+        
+                    <tr class="row-kompetensi">
+                        <td class="center-col">46</td>
+                        <td class="center-col"><span class="level-badge badge-kompetensi">    Kompetensi</span></td>
+                        <td>Kemampuan memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait perbandingan trigonometri (sinus, kosinus, tangen, kotangen, sekan, kosekan).</td>
+                        <td class="num-col"><strong>45.62</strong></td>
+                        <td class="num-col">46.03</td>
+                        <td class="num-col">45.26</td>
+                        <td class="num-col">46.47</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">47</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Menentukan suatu nilai perbandingan trigonometri apabila diketahui nilai perbandingan trigonometri lainnya. (20)</td>
+                        <td class="num-col"><strong>45.62</strong></td>
+                        <td class="num-col">46.03</td>
+                        <td class="num-col">45.26</td>
+                        <td class="num-col">46.47</td>
+                    </tr>
+        
+                    <tr class="row-elemen">
+                        <td class="center-col">48</td>
+                        <td class="center-col"><span class="level-badge badge-elemen">Elemen</span></td>
+                        <td>Data dan Peluang</td>
+                        <td class="num-col"><strong>23.19</strong></td>
+                        <td class="num-col">24.91</td>
+                        <td class="num-col">23.05</td>
+                        <td class="num-col">26.29</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">49</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Data</td>
+                        <td class="num-col"><strong>27.37</strong></td>
+                        <td class="num-col">29.43</td>
+                        <td class="num-col">26.46</td>
+                        <td class="num-col">30.71</td>
+                    </tr>
+        
+                    <tr class="row-kompetensi">
+                        <td class="center-col">50</td>
+                        <td class="center-col"><span class="level-badge badge-kompetensi">    Kompetensi</span></td>
+                        <td>Kemampuan memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait penyajian data dalam bentuk diagram batang, diagram garis, diagram lingkaran, grafik, tabel, dan bentuk visual</td>
+                        <td class="num-col"><strong>19.85</strong></td>
+                        <td class="num-col">19.54</td>
+                        <td class="num-col">12.52</td>
+                        <td class="num-col">26.64</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">51</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Menginterpretasi penyajian data dalam bentuk diagram garis. (21)</td>
+                        <td class="num-col"><strong>19.85</strong></td>
+                        <td class="num-col">19.54</td>
+                        <td class="num-col">12.52</td>
+                        <td class="num-col">26.64</td>
+                    </tr>
+        
+                    <tr class="row-kompetensi">
+                        <td class="center-col">52</td>
+                        <td class="center-col"><span class="level-badge badge-kompetensi">    Kompetensi</span></td>
+                        <td>Kemampuan memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait aturan pencacahan (aturan penjumlahan, aturan perkalian, permutasi, dan kombinasi)</td>
+                        <td class="num-col"><strong>20.19</strong></td>
+                        <td class="num-col">25.52</td>
+                        <td class="num-col">26.07</td>
+                        <td class="num-col">24.67</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">53</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Menyelesaikan permasalahan kontekstual sehari-hari dengan menerapkan aturan pencacahan (aturan penjumlahan atau aturan perkalian) (22)</td>
+                        <td class="num-col"><strong>20.19</strong></td>
+                        <td class="num-col">25.52</td>
+                        <td class="num-col">26.07</td>
+                        <td class="num-col">24.67</td>
+                    </tr>
+        
+                    <tr class="row-kompetensi">
+                        <td class="center-col">54</td>
+                        <td class="center-col"><span class="level-badge badge-kompetensi">    Kompetensi</span></td>
+                        <td>Kemampuan memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait ukuran pemusatan dan penyebaran data tunggal dan data kelompok</td>
+                        <td class="num-col"><strong>42.07</strong></td>
+                        <td class="num-col">43.23</td>
+                        <td class="num-col">40.79</td>
+                        <td class="num-col">40.82</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">55</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Menggunakan informasi ukuran pemusatan atau sebaran data untuk melengkapi kumpulan data yang diberikan. (23)</td>
+                        <td class="num-col"><strong>42.07</strong></td>
+                        <td class="num-col">43.23</td>
+                        <td class="num-col">40.79</td>
+                        <td class="num-col">40.82</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">56</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Peluang</td>
+                        <td class="num-col"><strong>16.93</strong></td>
+                        <td class="num-col">18.12</td>
+                        <td class="num-col">17.93</td>
+                        <td class="num-col">19.65</td>
+                    </tr>
+        
+                    <tr class="row-kompetensi">
+                        <td class="center-col">57</td>
+                        <td class="center-col"><span class="level-badge badge-kompetensi">    Kompetensi</span></td>
+                        <td>Kemampuan memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait peluang suatu kejadian tunggal</td>
+                        <td class="num-col"><strong>19.37</strong></td>
+                        <td class="num-col">21.38</td>
+                        <td class="num-col">22.02</td>
+                        <td class="num-col">24.52</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">58</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Menggunakan berbagai informasi untuk menentukan kondisi yang mungkin atau peluang kejadian dalam permasalahan kontekstual sehari-hari. (24)</td>
+                        <td class="num-col"><strong>19.37</strong></td>
+                        <td class="num-col">21.38</td>
+                        <td class="num-col">22.02</td>
+                        <td class="num-col">24.52</td>
+                    </tr>
+        
+                    <tr class="row-kompetensi">
+                        <td class="center-col">59</td>
+                        <td class="center-col"><span class="level-badge badge-kompetensi">    Kompetensi</span></td>
+                        <td>Kemampuan memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait peluang suatu kejadian majemuk</td>
+                        <td class="num-col"><strong>14.49</strong></td>
+                        <td class="num-col">14.86</td>
+                        <td class="num-col">13.85</td>
+                        <td class="num-col">14.78</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">60</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">      Indikator</span></td>
+                        <td>Menerapkan konsep peluang kejadian majemuk dalam permasalahan kontekstual sehari-hari. (25)</td>
+                        <td class="num-col"><strong>14.49</strong></td>
+                        <td class="num-col">14.86</td>
+                        <td class="num-col">13.85</td>
+                        <td class="num-col">14.78</td>
+                    </tr>
+        
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="subject-section">
+        <div class="subject-header">
+            <h2>Mata Pelajaran: Bahasa Inggris</h2>
+            <div class="download-info">Tanggal Download: 4/8/2026, 22.19.06</div>
+        </div>
+        <div style="overflow-x: auto;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="width: 40px;">No</th>
+                        <th style="width: 100px;">Level</th>
+                        <th>Deskripsi Element / Subelement / Kompetensi / Indikator</th>
+                        <th style="width: 100px;">Rata-rata (%)</th>
+                        <th style="width: 100px;">Kabupaten (%)</th>
+                        <th style="width: 100px;">Provinsi (%)</th>
+                        <th style="width: 100px;">Nasional (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+    
+                    <tr class="row-elemen">
+                        <td class="center-col">1</td>
+                        <td class="center-col"><span class="level-badge badge-elemen">Elemen</span></td>
+                        <td>Pemahaman Tekstual: mampu memahami informasi yang eksplisit, mengelompokkan, menyusun ulang, dan menyajikan kembali informasi eksplisit dari teks</td>
+                        <td class="num-col"><strong>32.02</strong></td>
+                        <td class="num-col">30.32</td>
+                        <td class="num-col">30.43</td>
+                        <td class="num-col">35.51</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">2</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Menemukan/mengidentifikasi Informasi: mampu menemukan atau mengidentifikasi informasi penting yang disebutkan secara eksplisit dalam teks.</td>
+                        <td class="num-col"><strong>29.19</strong></td>
+                        <td class="num-col">26.17</td>
+                        <td class="num-col">27.96</td>
+                        <td class="num-col">32.40</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">3</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>menyusun poin-poin utama dari narrative text yang menggunakan struktur kalimat sederhana atau kompleks dengan konteks kehidupan sehari-hari atau vokasional atau akademik dasar. (1)</td>
+                        <td class="num-col"><strong>32.51</strong></td>
+                        <td class="num-col">31.79</td>
+                        <td class="num-col">33.22</td>
+                        <td class="num-col">37.82</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">4</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>mengidentifikasi informasi penting procedure text yang menggunakan struktur kalimat sederhana dan beberapa kalimat majemuk dasar dengan konteks sehari-hari/vokasional (6)</td>
+                        <td class="num-col"><strong>35.81</strong></td>
+                        <td class="num-col">34.00</td>
+                        <td class="num-col">31.28</td>
+                        <td class="num-col">34.45</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">5</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>mengidentifikasi informasi penting eksplisit dalam descriptive text yang menggunakan struktur kalimat sederhana dan beberapa kalimat majemuk dasar dengan konteks sehari-hari/vokasional (11)</td>
+                        <td class="num-col"><strong>14.75</strong></td>
+                        <td class="num-col">12.31</td>
+                        <td class="num-col">14.42</td>
+                        <td class="num-col">17.15</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">6</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>menyusun poin-poin utama dari narrative text yang menggunakan struktur kalimat sederhana atau kompleks dengan konteks kehidupan sehari-hari atau vokasional atau akademik dasar (21)</td>
+                        <td class="num-col"><strong>33.68</strong></td>
+                        <td class="num-col">26.58</td>
+                        <td class="num-col">32.91</td>
+                        <td class="num-col">40.19</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">7</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Membuat kerangka: mampu menyusun poin-poin utama dari teks dalam bentuk kerangka atau daftar.</td>
+                        <td class="num-col"><strong>34.72</strong></td>
+                        <td class="num-col">35.62</td>
+                        <td class="num-col">36.22</td>
+                        <td class="num-col">42.40</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">8</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>menyimpulkan pesan moral narrative text yang menggunakan struktur kalimat sederhana atau kompleks dengan konteks kehidupan sehari-hari/vokasional/akademik dasar. (2)</td>
+                        <td class="num-col"><strong>32.60</strong></td>
+                        <td class="num-col">34.12</td>
+                        <td class="num-col">34.61</td>
+                        <td class="num-col">38.73</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">9</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>menyusun poin utama menjadi kerangka/daftar untuk procedure text yang menggunakan struktur kalimat sederhana dan beberapa kalimat majemuk dasar dengan konteks sehari-hari/vokasional (8)</td>
+                        <td class="num-col"><strong>33.38</strong></td>
+                        <td class="num-col">32.60</td>
+                        <td class="num-col">33.44</td>
+                        <td class="num-col">39.57</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">10</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>menyimpulkan pesan moral narrative text yang menggunakan struktur kalimat sederhana atau kompleks dengan konteks kehidupan sehari-hari/vokasional/akademik dasar (22)</td>
+                        <td class="num-col"><strong>38.19</strong></td>
+                        <td class="num-col">40.15</td>
+                        <td class="num-col">40.63</td>
+                        <td class="num-col">48.89</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">11</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Mengklasifikasi: mampu mengelompokkan orang, benda, tempat, atau peristiwa dalam teks berdasarkan kategori tertentu.</td>
+                        <td class="num-col"><strong>37.63</strong></td>
+                        <td class="num-col">35.57</td>
+                        <td class="num-col">34.89</td>
+                        <td class="num-col">37.68</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">12</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>mengelompokkan orang/benda/tempat/peristiwa berdasarkan kategori tertentu dalam procedure text yang menggunakan struktur kalimat sederhana dan beberapa kalimat majemuk dasar dengan konteks sehari-hari/vokasional (7)</td>
+                        <td class="num-col"><strong>21.92</strong></td>
+                        <td class="num-col">23.23</td>
+                        <td class="num-col">22.03</td>
+                        <td class="num-col">24.07</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">13</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Mengelompokkan orang, benda/tempat/peristiwa dalam analytical exposition text yang menggunakan struktur kalimat sederhana atau kompleks dengan konteks kehidupan sehari-hari/vokasional/akademik dasar (16)</td>
+                        <td class="num-col"><strong>53.33</strong></td>
+                        <td class="num-col">47.92</td>
+                        <td class="num-col">47.75</td>
+                        <td class="num-col">51.28</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">14</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Mensintesis: mampu menggabungkan informasi dari sumber lain untuk mendapatkan pemahaman yang lebih komprehensif tentang suatu isu atau topik.</td>
+                        <td class="num-col"><strong>24.03</strong></td>
+                        <td class="num-col">20.52</td>
+                        <td class="num-col">14.06</td>
+                        <td class="num-col">22.96</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">15</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menarik kesimpulan berdasarkan informasi dari sumber berbeda dalam analytical exposition text yang menggunakan struktur kalimat sederhana atau kompleks dengan konteks kehidupan sehari-hari/vokasional/akademik dasar (17)</td>
+                        <td class="num-col"><strong>24.03</strong></td>
+                        <td class="num-col">20.52</td>
+                        <td class="num-col">14.06</td>
+                        <td class="num-col">22.96</td>
+                    </tr>
+        
+                    <tr class="row-elemen">
+                        <td class="center-col">16</td>
+                        <td class="center-col"><span class="level-badge badge-elemen">Elemen</span></td>
+                        <td>Pemahaman Inferensial: mampu menarik kesimpulan berdasarkan informasi tersirat dalam teks, pengalaman pribadi, serta intuisi untuk memahami isi teks</td>
+                        <td class="num-col"><strong>25.73</strong></td>
+                        <td class="num-col">26.02</td>
+                        <td class="num-col">25.93</td>
+                        <td class="num-col">32.08</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">17</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Menyimpulkan topik, ide pokok/gagasan utama, makna, target pembaca, tujuan penulisan teks, atau pesan moral yang tidak secara eksplisit dinyatakan dalam teks.</td>
+                        <td class="num-col"><strong>26.51</strong></td>
+                        <td class="num-col">26.78</td>
+                        <td class="num-col">27.79</td>
+                        <td class="num-col">32.70</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">18</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>menafsirkan hubungan/kaitan antara tindakan satu dan lainnya dalam narrative text yang menggunakan struktur kalimat sederhana atau kompleks dengan konteks kehidupan sehari-hari/vokasional/akademik dasar. (3)</td>
+                        <td class="num-col"><strong>30.67</strong></td>
+                        <td class="num-col">31.48</td>
+                        <td class="num-col">32.37</td>
+                        <td class="num-col">36.60</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">19</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>menyimpulkan tujuan penulisan procedure text yang menggunakan struktur kalimat sederhana dan beberapa kalimat majemuk dasar dengan konteks sehari-hari/vokasional (9)</td>
+                        <td class="num-col"><strong>19.43</strong></td>
+                        <td class="num-col">19.87</td>
+                        <td class="num-col">20.83</td>
+                        <td class="num-col">26.87</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">20</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>menentukan makna frasa dalam descriptive text yang menggunakan struktur kalimat sederhana dan beberapa kalimat majemuk dasar dengan konteks sehari-hari/vokasional (12)</td>
+                        <td class="num-col"><strong>34.30</strong></td>
+                        <td class="num-col">30.14</td>
+                        <td class="num-col">33.09</td>
+                        <td class="num-col">37.52</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">21</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>menyimpulkan topik descriptive text yang menggunakan struktur kalimat sederhana dan beberapa kalimat majemuk dasar dengan konteks sehari-hari/vokasional (13)</td>
+                        <td class="num-col"><strong>27.10</strong></td>
+                        <td class="num-col">29.38</td>
+                        <td class="num-col">30.23</td>
+                        <td class="num-col">35.25</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">22</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>menarik kesimpulan berdasarkan informasi implisit dalam anaitical exposition text yang menggunakan struktur kalimat sederhana atau kompleks dengan konteks kehidupan sehari-hari/vokasional/akademik dasar (18)</td>
+                        <td class="num-col"><strong>18.00</strong></td>
+                        <td class="num-col">20.25</td>
+                        <td class="num-col">19.57</td>
+                        <td class="num-col">24.42</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">23</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>menafsirkan hubungan/kaitan antara tindakan satu dan lainnya dalam narrative text yang menggunakan struktur kalimat sederhana atau kompleks dengan konteks kehidupan sehari-hari/vokasional/akademik dasar (23)</td>
+                        <td class="num-col"><strong>29.55</strong></td>
+                        <td class="num-col">29.55</td>
+                        <td class="num-col">30.65</td>
+                        <td class="num-col">35.57</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">24</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Menyimpulkan hubungan sebab-akibat: mampu menafsirkan hubungan/kaitan antara gagasan/tindakan satu dan lainnya yang dinyatakan dalam teks.</td>
+                        <td class="num-col"><strong>17.35</strong></td>
+                        <td class="num-col">14.94</td>
+                        <td class="num-col">15.35</td>
+                        <td class="num-col">16.23</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">25</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>memprediksi akhir cerita setelah membaca bagian awal teks naratif yang menggunakan struktur kalimat sederhana atau kompleks dengan konteks kehidupan sehari-hari/vokasional/akademik dasar. (4)</td>
+                        <td class="num-col"><strong>16.40</strong></td>
+                        <td class="num-col">14.08</td>
+                        <td class="num-col">14.32</td>
+                        <td class="num-col">14.81</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">26</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>memprediksi akhir cerita setelah membaca bagian awal teks naratif yang menggunakan struktur kalimat sederhana atau kompleks dengan konteks kehidupan sehari-hari/vokasional/akademik dasar (24)</td>
+                        <td class="num-col"><strong>18.30</strong></td>
+                        <td class="num-col">15.80</td>
+                        <td class="num-col">16.38</td>
+                        <td class="num-col">17.65</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">27</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Menyimpulkan detail pendukung: mampu menentukan fakta tambahan yang membuat teks lebih informatif, menarik, atau persuasif.</td>
+                        <td class="num-col"><strong>26.80</strong></td>
+                        <td class="num-col">29.67</td>
+                        <td class="num-col">26.65</td>
+                        <td class="num-col">30.85</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">28</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>menentukan fakta tambahan agar teks lebih informatif/menarik/persuasif pada descriptive text yang menggunakan struktur kalimat sederhana dan beberapa kalimat majemuk dasar dengan konteks sehari-hari/vokasional (14)</td>
+                        <td class="num-col"><strong>26.80</strong></td>
+                        <td class="num-col">29.67</td>
+                        <td class="num-col">26.65</td>
+                        <td class="num-col">30.85</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">29</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Menyimpulkan perbandingan: mampu menyimpulkan persamaan atau perbedaan antara tokoh, waktu, tempat, benda, atau gagasan dalam teks.</td>
+                        <td class="num-col"><strong>36.72</strong></td>
+                        <td class="num-col">40.00</td>
+                        <td class="num-col">35.24</td>
+                        <td class="num-col">61.23</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">30</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menentukan fakta tambahan agar teks lebih informatif/menarik/persuasif dalam analytical exposition text yang menggunakan struktur kalimat sederhana atau kompleks dengan konteks kehidupan sehari-hari/vokasional/akademik dasar (19)</td>
+                        <td class="num-col"><strong>36.72</strong></td>
+                        <td class="num-col">40.00</td>
+                        <td class="num-col">35.24</td>
+                        <td class="num-col">61.23</td>
+                    </tr>
+        
+                    <tr class="row-elemen">
+                        <td class="center-col">31</td>
+                        <td class="center-col"><span class="level-badge badge-elemen">Elemen</span></td>
+                        <td>Evaluasi dan Apresiasi: mampu membuat penilaian terhadap ide, menanggapi teks secara emosional dan estetis dengan mempertimbangkan dampaknya terhadap perasaan, imajinasi, serta penggunaan bahasa oleh penulis</td>
+                        <td class="num-col"><strong>15.89</strong></td>
+                        <td class="num-col">16.08</td>
+                        <td class="num-col">15.38</td>
+                        <td class="num-col">18.36</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">32</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Menilai kesesuaian: mampu menentukan bagian teks yang paling sesuai untuk menggambarkan karakter utama atau aspek lain dari bacaan.</td>
+                        <td class="num-col"><strong>14.55</strong></td>
+                        <td class="num-col">13.94</td>
+                        <td class="num-col">13.50</td>
+                        <td class="num-col">15.50</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">33</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>menentukan bagian teks yang menggambarkan karakter utama dalam narrative text yang menggunakan struktur kalimat sederhana atau kompleks dengan konteks kehidupan sehari-hari/vokasional/akademik dasar. (5)</td>
+                        <td class="num-col"><strong>15.45</strong></td>
+                        <td class="num-col">16.44</td>
+                        <td class="num-col">13.25</td>
+                        <td class="num-col">14.79</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">34</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Mengevaluasi aspek utama/aspek lain dalam descriptive text yang menggunakan struktur kalimat sederhana dan beberapa kalimat majemuk dasar dengan konteks sehari-hari/vokasional (15)</td>
+                        <td class="num-col"><strong>11.95</strong></td>
+                        <td class="num-col">11.46</td>
+                        <td class="num-col">13.09</td>
+                        <td class="num-col">17.07</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">35</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>menentukan bagian teks yang menggambarkan karakter utama dalam narrative text yang menggunakan struktur kalimat sederhana atau kompleks dengan konteks kehidupan sehari-hari/vokasional/akademik dasar (25)</td>
+                        <td class="num-col"><strong>16.26</strong></td>
+                        <td class="num-col">13.92</td>
+                        <td class="num-col">14.16</td>
+                        <td class="num-col">14.64</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">36</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Menilai realitas atau fantasi: mampu menganalisis peristiwa dalam teks dapat terjadi dalam kehidupan nyata berdasarkan pengalaman dan pengetahuan pribadi.</td>
+                        <td class="num-col"><strong>19.89</strong></td>
+                        <td class="num-col">19.02</td>
+                        <td class="num-col">19.81</td>
+                        <td class="num-col">21.76</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">37</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>menentukan bagian teks yang dapat diaplikasikan dalam kehidupan nyata berdasarkan pengalaman/pengetahuan pribadi merujuk pada procedure text yang menggunakan struktur kalimat sederhana dan beberapa kalimat majemuk dasar dengan konteks sehari-hari/vokasion (10)</td>
+                        <td class="num-col"><strong>19.89</strong></td>
+                        <td class="num-col">19.02</td>
+                        <td class="num-col">19.81</td>
+                        <td class="num-col">21.76</td>
+                    </tr>
+        
+                    <tr class="row-subelemen">
+                        <td class="center-col">38</td>
+                        <td class="center-col"><span class="level-badge badge-subelemen">  Subelemen</span></td>
+                        <td>Menilai fakta atau opini: mampu menilai fakta/opini yang diberikan penulis untuk mendukung pendapatnya berdasarkan bukti atau sekadar berusaha mempengaruhi pembaca.</td>
+                        <td class="num-col"><strong>15.92</strong></td>
+                        <td class="num-col">19.57</td>
+                        <td class="num-col">16.59</td>
+                        <td class="num-col">23.53</td>
+                    </tr>
+        
+                    <tr class="row-indikator">
+                        <td class="center-col">39</td>
+                        <td class="center-col"><span class="level-badge badge-indikator">    Indikator</span></td>
+                        <td>Menilai fakta/opini dalam analytical exposition text yang menggunakan struktur kalimat sederhana atau kompleks dengan konteks kehidupan sehari-hari/vokasional/akademik dasar (20)</td>
+                        <td class="num-col"><strong>15.92</strong></td>
+                        <td class="num-col">19.57</td>
+                        <td class="num-col">16.59</td>
+                        <td class="num-col">23.53</td>
+                    </tr>
+        
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Laporan Hierarki Capaian Pembelajaran Sekolah &bull; SMA NEGERI 2 BITUNG &bull; Tahun 2026</p>
+    </footer>
+</div>
+</body>
+</html>
